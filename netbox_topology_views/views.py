@@ -33,7 +33,8 @@ from netbox.views.generic import (
     ObjectEditView, 
     ObjectDeleteView, 
     ObjectChangeLogView, 
-    BulkImportView
+    BulkImportView, 
+    BulkDeleteView
 )
 from netbox_topology_views.filters import DeviceFilterSet, CoordinatesFilterSet, CircuitCoordinatesFilterSet, PowerPanelCoordinatesFilterSet, PowerFeedCoordinatesFilterSet
 from netbox_topology_views.forms import (
@@ -1008,6 +1009,11 @@ class CircuitCoordinateDeleteView(PermissionRequiredMixin, ObjectDeleteView):
 
     queryset = CircuitCoordinate.objects.all()
 
+class CircuitCoordinateBulkDeleteView(BulkDeleteView):
+    queryset = CircuitCoordinate.objects.all()
+    filterset = CircuitCoordinatesFilterSet
+    table = CircuitCoordinateListTable
+
 class CircuitCoordinateChangeLogView(PermissionRequiredMixin, ObjectChangeLogView):
     permission_required = 'netbox_topology_views.view_coordinate'
 
@@ -1049,6 +1055,11 @@ class PowerPanelCoordinateDeleteView(PermissionRequiredMixin, ObjectDeleteView):
     permission_required = 'netbox_topology_views.delete_coordinate'
 
     queryset = PowerPanelCoordinate.objects.all()
+
+class PowerPanelCoordinateBulkDeleteView(BulkDeleteView):
+    queryset = PowerPanelCoordinate.objects.all()
+    filterset = PowerPanelCoordinatesFilterSet
+    table = PowerPanelCoordinateListTable
 
 class PowerPanelCoordinateChangeLogView(PermissionRequiredMixin, ObjectChangeLogView):
     permission_required = 'netbox_topology_views.view_coordinate'
@@ -1092,6 +1103,11 @@ class PowerFeedCoordinateDeleteView(PermissionRequiredMixin, ObjectDeleteView):
 
     queryset = PowerFeedCoordinate.objects.all()
 
+class PowerFeedCoordinateBulkDeleteView(BulkDeleteView):
+    queryset = PowerFeedCoordinate.objects.all()
+    filterset = PowerFeedCoordinatesFilterSet
+    table = PowerFeedCoordinateListTable
+
 class PowerFeedCoordinateChangeLogView(PermissionRequiredMixin, ObjectChangeLogView):
     permission_required = 'netbox_topology_views.view_coordinate'
 
@@ -1133,6 +1149,11 @@ class CoordinateDeleteView(PermissionRequiredMixin, ObjectDeleteView):
     permission_required = 'netbox_topology_views.delete_coordinate'
 
     queryset = Coordinate.objects.all()
+
+class CoordinateBulkDeleteView(BulkDeleteView):
+    queryset = Coordinate.objects.all()
+    filterset = CoordinatesFilterSet
+    table = CoordinateListTable
 
 class CoordinateChangeLogView(PermissionRequiredMixin, ObjectChangeLogView):
     permission_required = 'netbox_topology_views.view_coordinate'
@@ -1192,6 +1213,10 @@ class CoordinateGroupDeleteView(PermissionRequiredMixin, ObjectDeleteView):
     permission_required = 'netbox_topology_views.delete_coordinategroup'
 
     queryset = CoordinateGroup.objects.all()
+
+class CoordinateGroupBulkDeleteView(BulkDeleteView):
+    queryset = CoordinateGroup.objects.annotate(devices=Count('coordinate'))
+    table = CoordinateGroupListTable
 
 class CoordinateGroupChangeLogView(PermissionRequiredMixin, ObjectChangeLogView):
     permission_required = 'netbox_topology_views.view_coordinategroup'
